@@ -4,30 +4,47 @@
 #define CSV_FORMAT "%d, %d, %d"
 
 /*
- * funzione che carica i punti dal file
- * .csv ad una lista, ritornando la testa al chiamante
+ * function that returns the head of
+ * the list of points contained in /inputs/points.csv
  */
 List upload_points(const char *file_name) {
-  FILE *f;
-  Node_t *h;
-  Node_t *tmp;
+    FILE *f;
+    Node_t *h, *t, *last, tmp; /* tmp not a pointer: takes the value of the current line in the file and it's assigned to the new node */
+    h = NULL;
+    t = NULL;
+    last = NULL;
 
-  h = (Node_t*)malloc(sizeof(Node_t));
-  tmp = h;
-  f = fopen(file_name, "r");
+    f = fopen(file_name, "r");
+    if(f == NULL) return NULL;
+    while(fscanf(f, CSV_FORMAT, &tmp.x, &tmp.y, &tmp.point_class) == 3) {
+        last = (Node_t*)malloc(sizeof(Node_t)); /* we allocate the new last node */
 
-  fscanf(f, CSV_FORMAT, &h->x, &h->y, &h->point_class);
-  if(h->next == NULL) {
-    while(fscanf(f, CSV_FORMAT, &tmp->next->x, &tmp->next->y, &tmp->next->point_class) == 3) {
+        /* if the malloc goes as planned we read the current row (in tmp) */
+        if(last != NULL) {
+            *last = tmp; /* we assign the payload of the readed line of the file */
+            last->next = NULL; /* next node currently does not exists  */
 
+            /* if there is no head setted we set it (and tail) to the last node */
+            if(h == NULL) {
+                h = last;
+                t = last;
+            }
+            else {
+                t->next = last; /* next one is gonna be after the current tail */
+                t = last; /* tail is the last element right now */
+            }
+        }
     }
-  }
-
-
-  fclose(f);
-  return h;
+    fclose(f);
+    return h;
 }
 
 void free_list(List h) {
-  return;
+    Node_t *tmp;
+    while(h != NULL) {
+        tmp = h;
+        h = h->next;
+        free(tmp);
+    }
+    return;
 }

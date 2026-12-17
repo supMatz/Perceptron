@@ -1,26 +1,38 @@
 #include <stdio.h>
-
-void clear_console(void) {
-    printf("\033[2J\033[H");
-    fflush(stdout);
-}
-
-void menu(void) {
-    printf("===================");
-    printf("0) Exit");
-    printf("1) Load points");
-    printf("2) Train neuron and print epochs errors");
-    printf("3) Print weights, bias and accuracy (correct points / total points)");
-    printf("4) Save model");
-    printf("===================");
-}
+#include <stdlib.h>
+#include <string.h>
+#include "points.h"
+#include "utils.h"
 
 int main (int argc, char *argv[]) {
-  unsigned short choice;
+  if (argc < 2) exit(EXIT_FAILURE); /* not enough parameters */
+  if(&argv[2] == NULL) exit(EXIT_FAILURE); /* empty string */
+
+  int choice;
+  List h;
 
   clear_console();
+
   do {
     menu();
+    scanf("%d", &choice);
+
+    switch(choice) {
+        case 0 : exit(EXIT_SUCCESS); break;
+        case 1 :
+            h = upload_points(argv[2]);
+            if(h == NULL) printf(FILE_NOT_FOUND);
+            break;
+        case 2 :
+            break;
+        case 3 :
+            break;
+        case 4 :
+            break;
+        default:
+            break;
+    }
+
   } while (choice != 0);
   return 0;
 }
