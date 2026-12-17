@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c89
 TARGET = ./outputs/perceptron
-OBJS = main.o graph.o neuron.o points.o
+OBJS = main.o graph.o neuron.o points.o utils.o
 
 $(TARGET) : $(OBJS)
 	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS) -lm
@@ -17,6 +17,9 @@ neuron.o: neuron.c neuron.h
 
 points.o: points.c points.h
 	$(CC) $(CFLAGS) -c points.c
+
+utils.o: utils.c utils.h
+	$(CC) $(CFLAGS) -c utils.c
 
 clean:
 	rm -f $(TARGET) $(OBJS)
