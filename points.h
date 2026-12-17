@@ -3,7 +3,7 @@
 
 typedef struct node {
   int x, y, point_class;
-  node *next;
+  struct node *next;
 } Node_t;
 typedef Node_t *List;
 
