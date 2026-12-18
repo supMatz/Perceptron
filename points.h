@@ -2,7 +2,7 @@
 #define POINTS_H
 
 typedef struct node {
-  int x, y, point_class;
+  double x, y, point_class;
   struct node *next;
 } Node_t;
 typedef Node_t *List;

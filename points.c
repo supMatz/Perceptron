@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "points.h"
-#define CSV_FORMAT "%d, %d, %d"
+#define CSV_FORMAT "%lf, %lf, %lf"
 
 /*
  * function that returns the head of

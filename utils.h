@@ -9,8 +9,15 @@
     "3) Print weights, bias and accuracy (correct points / total points)\n" \
     "4) Save model\n" \
     "============================================================================\n"
+#include <stdio.h>
 
-void clear_console(void);
-void menu(void);
+static inline void clear_console(void) {
+  printf("\033[2J\033[H");
+  fflush(stdout);
+}
+
+static inline void menu(void) {
+  printf(MENU);
+}
 
 #endif
