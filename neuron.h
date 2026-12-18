@@ -3,7 +3,7 @@
 #include "points.h"
 
 typedef struct {
-    int w1, w2, bias;
+    double w1, w2, bias;
 } *Neuron_t;
 
 int predict(const Neuron_t n, List l, int x1, int x2);

@@ -16,8 +16,4 @@ static inline void clear_console(void) {
   fflush(stdout);
 }
 
-static inline void menu(void) {
-  printf(MENU);
-}
-
 #endif

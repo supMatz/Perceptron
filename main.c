@@ -13,7 +13,7 @@ int main (int argc, char *argv[]) {
 
   clear_console();
   do {
-    menu();
+    printf(MENU);
     scanf("%d", &choice);
 
     switch(choice) {
